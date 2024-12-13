@@ -1,4 +1,4 @@
-from nodo import Nodo
+from listas.lista_doble.nodo import Nodo
 
 class ListaDoble:
     def __init__(self):
