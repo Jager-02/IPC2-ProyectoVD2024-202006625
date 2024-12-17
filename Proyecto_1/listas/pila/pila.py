@@ -1,7 +1,5 @@
 import os
-
-from nodo import Nodo
-
+from listas.pila.nodo import Nodo
 
 class Pila:
     def __init__(self):
