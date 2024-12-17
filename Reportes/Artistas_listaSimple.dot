@@ -1,0 +1,25 @@
+
+        digraph G {
+        rankdir=LR;  // Orientación de izquierda a derecha
+        node[shape=record, height=.1]
+        charset="UTF-8";
+        nodo1[label="ID: ART-223\nNombre: Miguel Hernández\nCorreo: miguel.hernández@example.com\nTeléfono: 818299431\nEspecialidades: Animación, Diseño Gráfico\nNotas: Creativo y eficiente en pixel art."];
+nodo2[label="ID: ART-422\nNombre: Juan Sánchez\nCorreo: juan.sánchez@mail.com\nTeléfono: 236280522\nEspecialidades: Pixel Art, Concept Art\nNotas: Gran atención al detalle en ilustraciones."];
+nodo3[label="ID: ART-812\nNombre: Pablo Pérez\nCorreo: pablo.pérez@mail.com\nTeléfono: 628903057\nEspecialidades: Ilustración Digital, Animación\nNotas: Apto para dibujar cosas bonitas."];
+nodo4[label="ID: ART-799\nNombre: Ana Sánchez\nCorreo: ana.sánchez@mail.com\nTeléfono: 926688553\nEspecialidades: Animación, Diseño Gráfico, Ilustración Digital\nNotas: Especialista en retratos digitales."];
+nodo5[label="ID: ART-238\nNombre: Lucía Vargas\nCorreo: lucía.vargas@mail.com\nTeléfono: 968379578\nEspecialidades: Arte 3D, Animación\nNotas: Disponible para proyectos urgentes."];
+nodo6[label="ID: ART-593\nNombre: Juan Martínez\nCorreo: juan.martínez@example.com\nTeléfono: 387905066\nEspecialidades: Ilustración Digital, Diseño Gráfico, Animación\nNotas: Especialista en retratos digitales."];
+nodo7[label="ID: ART-864\nNombre: Miguel Sánchez\nCorreo: miguel.sánchez@artistmail.com\nTeléfono: 632532299\nEspecialidades: Arte 3D\nNotas: Ideal para diseño de personajes."];
+nodo8[label="ID: ART-003\nNombre: Pablo Hernández\nCorreo: pablo.hernández@mail.com\nTeléfono: 925560365\nEspecialidades: Concept Art\nNotas: Disponible para proyectos urgentes."];
+nodo9[label="ID: ART-096\nNombre: Elena Ramírez\nCorreo: elena.ramírez@mail.com\nTeléfono: 970244057\nEspecialidades: Ilustración Digital\nNotas: Disponible para proyectos urgentes."];
+nodo10[label="ID: ART-201\nNombre: Lucía Sánchez\nCorreo: lucía.sánchez@pixelworld.net\nTeléfono: 899269017\nEspecialidades: Pixel Art\nNotas: Ideal para diseño de personajes."];
+nodo1 -> nodo2;
+nodo2 -> nodo3;
+nodo3 -> nodo4;
+nodo4 -> nodo5;
+nodo5 -> nodo6;
+nodo6 -> nodo7;
+nodo7 -> nodo8;
+nodo8 -> nodo9;
+nodo9 -> nodo10;
+}

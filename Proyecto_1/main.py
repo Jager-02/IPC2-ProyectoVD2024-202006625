@@ -1,6 +1,5 @@
-from interfaz.menu_principal import MenuPrincipal
+from interfaz.interfaz_menuPrincial import mostrar_login
 
-def main():
-    # Crear una nueva ventana principal
-    menu_principal = MenuPrincipal()
-    menu_principal.iniciar()
+if __name__ == "__main__":
+    # Inicia la aplicación mostrando el menú principal
+    mostrar_login()

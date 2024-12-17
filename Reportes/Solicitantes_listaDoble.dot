@@ -1,0 +1,34 @@
+
+        digraph G {
+        rankdir=LR;  // Orden de izquierda a derecha
+        node[shape=record, height=.1]
+        charset="UTF-8";
+        nodo1[label="ID: IPC-001\nNombre: Carlos Ruiz\nCorreo: carlos.ruiz@example.com\nTeléfono: 67984298\nDirección: Ciudad de Guatemala, Guatemala"];
+nodo2[label="ID: IPC-002\nNombre: Carlos Ruiz\nCorreo: carlos.ruiz@mail.com\nTeléfono: 15336206\nDirección: Escuintla, Guatemala"];
+nodo3[label="ID: IPC-003\nNombre: María López\nCorreo: maría.lópez@mail.com\nTeléfono: 23637281\nDirección: Quetzaltenango, Guatemala"];
+nodo4[label="ID: IPC-004\nNombre: Camila Sánchez\nCorreo: camila.sánchez@example.com\nTeléfono: 23396941\nDirección: Escuintla, Guatemala"];
+nodo5[label="ID: IPC-005\nNombre: Camila Sánchez\nCorreo: camila.sánchez@example.com\nTeléfono: 66267395\nDirección: Escuintla, Guatemala"];
+nodo6[label="ID: IPC-006\nNombre: Diego Torres\nCorreo: diego.torres@example.com\nTeléfono: 80134227\nDirección: Escuintla, Guatemala"];
+nodo7[label="ID: IPC-007\nNombre: Carlos Ruiz\nCorreo: carlos.ruiz@example.com\nTeléfono: 27595614\nDirección: Cobán, Guatemala"];
+nodo8[label="ID: IPC-008\nNombre: Diego Torres\nCorreo: diego.torres@correo.com\nTeléfono: 17208214\nDirección: Quetzaltenango, Guatemala"];
+nodo9[label="ID: IPC-009\nNombre: Luis Hernández\nCorreo: luis.hernández@correo.com\nTeléfono: 65184529\nDirección: Escuintla, Guatemala"];
+nodo10[label="ID: IPC-010\nNombre: Diego Torres\nCorreo: diego.torres@example.com\nTeléfono: 47860837\nDirección: Quetzaltenango, Guatemala"];
+nodo1 -> nodo2;
+nodo2 -> nodo1;
+nodo2 -> nodo3;
+nodo3 -> nodo2;
+nodo3 -> nodo4;
+nodo4 -> nodo3;
+nodo4 -> nodo5;
+nodo5 -> nodo4;
+nodo5 -> nodo6;
+nodo6 -> nodo5;
+nodo6 -> nodo7;
+nodo7 -> nodo6;
+nodo7 -> nodo8;
+nodo8 -> nodo7;
+nodo8 -> nodo9;
+nodo9 -> nodo8;
+nodo9 -> nodo10;
+nodo10 -> nodo9;
+}
