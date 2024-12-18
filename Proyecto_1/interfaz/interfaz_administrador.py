@@ -234,7 +234,7 @@ def ver_solicitantes():
                 f"Correo: {solicitante.correo}\n"
                 f"Teléfono: {solicitante.telefono}\n"
                 f"Dirección: {solicitante.direccion}\n"
-                f"Procesadas: {solicitante.procesadas.imprimirListaHaciaAdelante()}\n"
+                #f"Procesadas: {solicitante.procesadas.imprimirListaHaciaAdelante()}\n"
                 "--------------------------------------\n"
             )
             text_area.insert(tk.END, datos)

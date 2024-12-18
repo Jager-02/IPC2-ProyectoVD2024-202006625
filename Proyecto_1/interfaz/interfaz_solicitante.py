@@ -2,8 +2,82 @@ import tkinter as tk
 from tkinter import filedialog, messagebox
 import xml.etree.ElementTree as ET
 from clases.solicitud_pila import SolicitudPila
-from listas.listas import listaSolicitantes, id_logueado
+from listas.listas import listaSolicitantes, id_logueado, get_id_logueado
+from listas.pila.pila import Pila
 
+# Instancia global de la pila de solicitudes
+pila = Pila()
+
+# Función para cargar un archivo XML con figuras
+def cargar_xml_figuras():
+    id_logueado = get_id_logueado()
+    print(f"ID logueado al cargar XML: {id_logueado}")  # Depuración
+
+    if id_logueado is None:
+        messagebox.showerror("Error", "No se ha iniciado sesión")
+        return
+
+    # Seleccionar archivo XML
+    ruta_xml = filedialog.askopenfilename(
+        title="Seleccionar archivo XML",
+        filetypes=[("XML files", "*.xml")]
+    )
+
+    if not ruta_xml:
+        messagebox.showwarning("Cargar Figura", "No se seleccionó ningún archivo")
+        return
+
+    try:
+        # Parsear el XML
+        tree = ET.parse(ruta_xml)
+        root = tree.getroot()
+
+        # Obtener el ID de la figura
+        figura_id = ""
+        if root.tag == "figura":
+            for elemento in root:
+                if elemento.tag == "nombre":
+                    figura_id = elemento.attrib.get("id", "")
+                    break
+
+        if not figura_id:
+            messagebox.showerror("Error", "No se encontró el ID de la figura")
+            return
+
+        # Crear una nueva solicitud y agregarla a la pila del solicitante
+        nueva_solicitud = SolicitudPila(figura_id, ruta_xml)
+        print(f"Figura ID: {figura_id}, Usuario logueado: {id_logueado}")  # Depuración
+        listaSolicitantes.insertaraPilaUsuario(id_logueado, nueva_solicitud)
+        messagebox.showinfo("Éxito", f"Figura ID: {figura_id} agregada a la pila")
+    except ET.ParseError:
+        messagebox.showerror("Error", "No se pudo parsear el archivo XML")
+    except Exception as e:
+        messagebox.showerror("Error", f"Ocurrió un error: {e}")
+
+# Función para graficar la pila
+def ver_pila():
+    # Obtener el ID del usuario logueado
+    id_logueado = get_id_logueado()
+    print(f"ID logueado al graficar pila: {id_logueado}")  # Depuración
+
+    if id_logueado is None:
+        messagebox.showerror("Error", "No se ha iniciado sesión")
+        return
+
+    try:
+        # Obtener la pila del usuario logueado
+        pila_usuario = listaSolicitantes.obtenerPilaUsuario(id_logueado)
+        if pila_usuario is None:
+            messagebox.showwarning("Pila Vacía", "No hay elementos en la pila para graficar")
+            return
+        
+        # Graficar la pila
+        pila_usuario.graficar()
+        messagebox.showinfo("Éxito", "La pila ha sido graficada correctamente.")
+    except Exception as e:
+        messagebox.showerror("Error", f"Ocurrió un error al graficar la pila: {e}")
+
+# Menú del solicitante
 def mostrar_solicitante_menu(volver_al_login):
     global id_logueado
     ventana_solicitante = tk.Tk()
@@ -23,35 +97,6 @@ def mostrar_solicitante_menu(volver_al_login):
         ventana_solicitante.destroy()
         volver_al_login()
 
-    # Función para cargar XML
-    def cargar_xml_figuras():
-        global id_logueado
-        ruta_xml = filedialog.askopenfilename(
-            title="Seleccionar un archivo XML",
-            filetypes=[("Archivos XML", "*.xml")]
-        )
-        if ruta_xml:
-            try:
-                tree = ET.parse(ruta_xml)
-                root = tree.getroot()
-                figura_id = ""
-                if root.tag == "figura":
-                    for elemento in root:
-                        if elemento.tag == "nombre":
-                            figura_id = elemento.attrib.get("id", "")
-
-                if not figura_id:
-                    messagebox.showerror("Error", "El archivo XML no contiene un ID válido.")
-                    return
-
-                nueva_solicitud = SolicitudPila(figura_id, ruta_xml)
-                listaSolicitantes.insertaraPilaUsuario(id_logueado, nueva_solicitud)
-                messagebox.showinfo("Figura Cargada", f"Figura '{figura_id}' añadida correctamente.")
-            except ET.ParseError:
-                messagebox.showerror("Error", "El archivo XML tiene un formato incorrecto.")
-            except Exception as e:
-                messagebox.showerror("Error", f"No se pudo procesar el archivo: {e}")
-
     # Configuración de la interfaz gráfica
     titulo = tk.Label(ventana_solicitante, text="Solicitar", font=("Arial", 20, "bold"))
     titulo.place(x=50, y=20)
@@ -63,7 +108,7 @@ def mostrar_solicitante_menu(volver_al_login):
     btn_solicitar = tk.Button(ventana_solicitante, text="Solicitar", font=("Arial", 12))
     btn_solicitar.place(x=50, y=130, width=150, height=40)
 
-    btn_ver_pila = tk.Button(ventana_solicitante, text="Ver Pila", font=("Arial", 12))
+    btn_ver_pila = tk.Button(ventana_solicitante, text="Ver Pila", font=("Arial", 12), command=ver_pila)
     btn_ver_pila.place(x=50, y=180, width=150, height=40)
 
     btn_ver_lista = tk.Button(ventana_solicitante, text="Ver Lista", font=("Arial", 12))

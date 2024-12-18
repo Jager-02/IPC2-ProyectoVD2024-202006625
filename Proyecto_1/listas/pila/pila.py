@@ -77,17 +77,23 @@ class Pila:
         codigodot+='\"];\n'
         codigodot+='}'
 
-        #CREAMOS EL ARCHIVO DOT
-        ruta_dot = 'reportesdot/pila.dot'
-        archivo = open(ruta_dot,'w')
-        archivo.write(codigodot)
-        archivo.close()
+         # Crear la carpeta Reportes si no existe
+        if not os.path.exists("Reportes"):
+            os.makedirs("Reportes")
 
-        #GENERAMOS LA IMAGEN
-        ruta_imagen = 'reportes/pila.png'
-        comando = 'dot -Tpng '+ruta_dot+ ' -o '+ruta_imagen
+        # Rutas de salida
+        ruta_imagen = "Reportes/pila.png"
+        ruta_dot = "Reportes/pila.dot"
+
+        # Guardar archivo .dot
+        with open(ruta_dot, 'w', encoding='utf-8') as archivo:
+            archivo.write(codigodot)
+
+        # Generar imagen PNG
+        comando = f'dot -Tpng "{ruta_dot}" -o "{ruta_imagen}"'
         os.system(comando)
 
-        #ABRIR LA IMAGEN
-        ruta2 = os.path.abspath(ruta_imagen)
-        os.startfile(ruta2)
+        # Abrir la imagen generada
+        ruta_absoluta = os.path.abspath(ruta_imagen)
+        os.startfile(ruta_absoluta)
+        print(f"Gráfica de la pila generada en: {ruta_absoluta}")

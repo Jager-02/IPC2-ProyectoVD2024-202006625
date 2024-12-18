@@ -4,5 +4,4 @@ class SolicitudPila:
         self.ruta_xml = ruta_xml
 
     def __str__(self):
-        return f'ID: {self.id}\\n'\
-                f'Ruta XML: {self.ruta_xml}\\n'
+        return f"Solicitud de {self.id} con ruta {self.ruta_xml}"

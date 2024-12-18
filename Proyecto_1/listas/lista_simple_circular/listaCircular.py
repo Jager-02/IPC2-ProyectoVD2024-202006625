@@ -1,7 +1,5 @@
 import os
-
-from nodo import Nodo
-
+from listas.lista_simple_circular.nodo import Nodo
 
 class ListaCircular:
     def __init__(self):

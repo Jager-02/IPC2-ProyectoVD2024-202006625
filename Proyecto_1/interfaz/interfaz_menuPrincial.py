@@ -1,46 +1,42 @@
 import tkinter as tk
-from tkinter import messagebox
+from tkinter import filedialog, messagebox
 from interfaz.interfaz_administrador import mostrar_admin_menu
 from interfaz.interfaz_artista import mostrar_artista_menu
 from interfaz.interfaz_solicitante import mostrar_solicitante_menu
-from listas.listas import listaArtistas, listaSolicitantes, id_logueado # Importar listas globales
+from listas.listas import listaSolicitantes, listaArtistas, colaSolicitantes, id_logueado, set_id_logueado
+from listas.matrizDispersa.matrizDispersa import MatrizDispersa
 
 # Función de inicio de sesión
 def login():
-    global id_logueado  # Declarar id_logueado como global
+    global id_logueado
     username = username_entry.get().strip()
     password = password_entry.get().strip()
 
-    # Validar si es un Artista (ART-)
-    if username.startswith("ART-"):
-        if listaArtistas.loginUsuario(username, password):  # Validación en lista simple
-            id_logueado = username  # Guardar el ID del artista logueado
-            messagebox.showinfo("Login Successful", "Bienvenido, Artista")
-            app.destroy()
-            print(f"Usuario logueado: {id_logueado}") # Prueba de id_logueado
-            mostrar_artista_menu(mostrar_login)
-            return
-
-    # Validar si es un Solicitante (IPC-)
-    elif username.startswith("IPC-"):
-        if listaSolicitantes.login(username, password):  # Validación en lista doble
-            id_logueado = username  # Guardar el ID del solicitante logueado
-            messagebox.showinfo("Login Successful", "Bienvenido, Solicitante")
-            app.destroy()
-            print(f"Usuario logueado: {id_logueado}") # Prueba de id_logueado
-            mostrar_solicitante_menu(mostrar_login)
-            return
-
-    # Validar administrador
-    elif username == "1" and password == "2":
-        messagebox.showinfo("Login Successful", "Bienvenido, Administrador")
+    # Verificar si el usuario es un administrador
+    if username == "1" and password == "2":
+        messagebox.showinfo("Login exitoso", "Bienvenido administrador")
         app.destroy()
         mostrar_admin_menu(mostrar_login)
         return
     
-    # Si no coincide ningún usuario
-    messagebox.showerror("Login Failed", "Usuario o contraseña incorrectos.")
-
+    # Verificar si el usuario es un artista
+    elif username.startswith("ART-") and listaArtistas.loginUsuario(username, password):
+        set_id_logueado(username)
+        print(f"ID logueado asignado: {id_logueado}")
+        messagebox.showinfo("Login exitoso", "Bienvenido artista")
+        app.destroy()
+        mostrar_artista_menu(mostrar_login)
+        return
+    
+    # Verificar si el usuario es un solicitante
+    elif username.startswith("IPC-") and listaSolicitantes.login(username, password):
+        set_id_logueado(username)
+        print(f"ID logueado asignado: {id_logueado}") # Debug
+        messagebox.showinfo("Login exitoso", "Bienvenido solicitante")
+        app.destroy()
+        mostrar_solicitante_menu(mostrar_login)
+        return
+    
 # Función para mostrar la ventana de inicio de sesión
 def mostrar_login():
     global app, username_entry, password_entry

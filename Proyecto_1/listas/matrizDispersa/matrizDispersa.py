@@ -1,8 +1,8 @@
 import os
 
-from listaCabecera import ListaCabecera
-from nodoCabecera import NodoCabecera
-from nodoCelda import NodoCelda
+from listas.matrizDispersa.nodoCabecera import NodoCabecera
+from listas.matrizDispersa.nodoCelda import NodoCelda
+from listas.matrizDispersa.listaCabecera import ListaCabecera
 
 
 class MatrizDispersa:

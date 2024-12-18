@@ -100,10 +100,15 @@ class ListaDoble:
     def insertaraPilaUsuario(self,id, valor):
         actual = self.primero
         while actual != None:
+            print(f"Revisando usuario con ID {actual.valor.id}") # Debug
             if actual.valor.id == id:
                 actual.valor.pushPila(valor)
+                print(f"Elemento agregado a la pila del usuario {id}.")
+                print("Contenido actual de la pila.")
+                actual.valor.pila.mostrar()
                 break
             actual = actual.siguiente
+        print(f"No se encontró el usuario con ID {id}.")
     
     def sacardePilaUsuario(self,id):
         actual = self.primero
@@ -122,3 +127,11 @@ class ListaDoble:
                 actual.valor.insertarImagen(imagen)
                 break
             actual = actual.siguiente
+
+    def obtenerPilaUsuario(self, id):
+        actual = self.primero
+        while actual:
+            if actual.valor.id == id:
+                return actual.valor.pila
+            actual = actual.siguiente
+        return None
