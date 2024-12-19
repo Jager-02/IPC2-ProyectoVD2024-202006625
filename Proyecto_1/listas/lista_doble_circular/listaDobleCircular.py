@@ -9,7 +9,17 @@ class ListaDobleCircular:
     
     def __len__(self):
         return self.tamanio
-    
+
+        
+    def __iter__(self):
+        # Método para hacer iterable la lista circular doblemente enlazada
+        actual = self.primero
+        contador = 0
+        while contador < self.tamanio:
+            yield actual  # Devuelve el nodo actual
+            actual = actual.siguiente
+            contador += 1    
+
     def insertar(self, valor):
         nuevo = Nodo(valor)
         #SI ESTA VACIA LA LISTA
@@ -61,7 +71,7 @@ class ListaDobleCircular:
                 return actual.anterior.valor
             actual = actual.siguiente
             contador+= 1
-        
+
     def graficar(self):
         codigodot = ''
         codigodot += '''digraph G {
@@ -90,13 +100,13 @@ class ListaDobleCircular:
         codigodot += '}'
 
         #ESCRIBIMOS Y CREAMOS EL ARCHIVO DOT
-        ruta_dot = 'reportesdot/listaDobleCircular.dot'
+        ruta_dot = 'Reportes/listaDobleCircular.dot'
         archivo = open(ruta_dot,'w')
         archivo.write(codigodot)
         archivo.close()
 
         # GENERAMOS LA IMAGEN
-        ruta_imagen = 'reportes/listaDobleCircular.jpg'
+        ruta_imagen = 'Reportes/listaDobleCircular.jpg'
         comando = 'dot -Tjpg '+ ruta_dot + ' -o '+ ruta_imagen
         os.system(comando)
 

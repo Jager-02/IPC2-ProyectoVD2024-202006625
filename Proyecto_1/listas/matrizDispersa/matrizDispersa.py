@@ -133,7 +133,7 @@ class MatrizDispersa:
 
     # -- GRAFICAR LA MATRIZ DISPERSA
     def graficar(self,id_figura):
-        ruta_dot = 'reportesdot/matrizDispersa_'+id_figura+'.dot'
+        ruta_dot = 'Reportes/matrizDispersa_'+id_figura+'.dot'
         archivo = open(ruta_dot, 'w')
         codigodot = '''digraph G {
     graph [pad=\"0.5\", nodesep=\"1\", ranksep=\"1\"];
@@ -212,7 +212,7 @@ class MatrizDispersa:
         archivo.close()
 
         #Generamos la imagen
-        ruta_svg = 'reportes/matrizDispersa_'+id_figura+'.svg'
+        ruta_svg = 'Reportes/matrizDispersa_'+id_figura+'.svg'
 
         comando = 'dot -Tsvg '+ruta_dot+' -o '+ruta_svg
         os.system(comando)

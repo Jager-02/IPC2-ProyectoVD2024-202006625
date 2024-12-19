@@ -1,5 +1,7 @@
 digraph G {
-    rankdir=LR;
-    node[shape=Mrecord];
-    Pila[xlabel="Pila" label="Solicitud de 3 con ruta D:/IPC2/Proyecto1/IPC2_ProyectoVD2024_-202006625/Archivos de prueba/Imagenes/rana.xml|Solicitud de 2 con ruta D:/IPC2/Proyecto1/IPC2_ProyectoVD2024_-202006625/Archivos de prueba/Imagenes/capibara.xml"];
+        rankdir=TB;  // Orientación de arriba hacia abajo
+        node[shape=record];
+        nodo0[label="ID Solicitud: 3\nRuta XML: rana.xml"];
+nodo1[label="ID Solicitud: 2\nRuta XML: capibara.xml"];
+nodo0 -> nodo1;
 }

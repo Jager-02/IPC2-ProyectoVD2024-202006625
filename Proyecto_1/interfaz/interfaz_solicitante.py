@@ -77,6 +77,50 @@ def ver_pila():
     except Exception as e:
         messagebox.showerror("Error", f"Ocurrió un error al graficar la pila: {e}")
 
+def solicitar():
+    id_logueado = get_id_logueado()
+    print(f"ID logueado al solicitar: {id_logueado}")  # Depuración
+
+    if id_logueado is None:
+        messagebox.showerror("Error", "No se ha iniciado sesión")
+        return
+    
+    try:
+        solicitante = listaSolicitantes.buscar(id_logueado)
+        if solicitante is None:
+            messagebox.showerror("Error", "No se encontró el solicitante")
+            return
+        
+        while not solicitante.pila.isEmpty():
+            solicitud = solicitante.popPila()
+            solicitante.insertarImagen(solicitud)
+            print(f"Solicitud {solicitud.id} transferida a la lista de imágenes del solicitante")
+
+        messagebox.showinfo("Éxito", "Solicitudes transferidas a la lista de imágenes")
+    except Exception as e:
+        messagebox.showerror("Error", f"Ocurrió un error al solicitar: {e}")
+
+def ver_cola():
+    """
+    Funcion para graficar la lista circular doblemente enlazada de imagenes asociada al solicitante
+    """
+    id_logueado = get_id_logueado()
+    print(f"ID logueado al graficar cola: {id_logueado}")  # Depuración
+
+    if id_logueado is None:
+        messagebox.showerror("Error", "No se ha iniciado sesión")
+        return
+    
+    try:
+        solicitante = listaSolicitantes.buscar(id_logueado)
+        if solicitante is None or solicitante.imagenes is None:
+            messagebox.showwarning("Cola Vacía", "No hay elementos en la lista de imágenes para graficar")
+        
+        solicitante.imagenes.graficar()
+        messagebox.showinfo("Éxito", "Lista de imágenes graficada correctamente")
+    except Exception as e:
+        messagebox.showerror("Error", f"Ocurrió un error al graficar la lista de imágenes: {e}")
+
 # Menú del solicitante
 def mostrar_solicitante_menu(volver_al_login):
     global id_logueado
@@ -105,13 +149,13 @@ def mostrar_solicitante_menu(volver_al_login):
     btn_cargar_figura = tk.Button(ventana_solicitante, text="Cargar Figura", font=("Arial", 12), command=cargar_xml_figuras)
     btn_cargar_figura.place(x=50, y=80, width=150, height=40)
 
-    btn_solicitar = tk.Button(ventana_solicitante, text="Solicitar", font=("Arial", 12))
+    btn_solicitar = tk.Button(ventana_solicitante, text="Solicitar", font=("Arial", 12), command=solicitar)
     btn_solicitar.place(x=50, y=130, width=150, height=40)
 
     btn_ver_pila = tk.Button(ventana_solicitante, text="Ver Pila", font=("Arial", 12), command=ver_pila)
     btn_ver_pila.place(x=50, y=180, width=150, height=40)
 
-    btn_ver_lista = tk.Button(ventana_solicitante, text="Ver Lista", font=("Arial", 12))
+    btn_ver_lista = tk.Button(ventana_solicitante, text="Ver Lista", font=("Arial", 12), command=ver_cola)
     btn_ver_lista.place(x=50, y=230, width=150, height=40)
 
     # Marco para la visualización de imágenes

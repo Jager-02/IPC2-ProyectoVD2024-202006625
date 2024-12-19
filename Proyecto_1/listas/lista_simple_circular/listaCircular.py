@@ -78,13 +78,13 @@ class ListaCircular:
         codigo_dot += '}'
 
         #CREAMOS EL ARCHIVO DOT
-        ruta_dot = 'reportesdot/listaCircular.dot'
+        ruta_dot = 'Reportes/listaCircular.dot'
         archivo = open(ruta_dot, 'w')
         archivo.write(codigo_dot)
         archivo.close()
 
         #GENERAR LA IMAGEN
-        ruta_imagen = 'reportes/listaCircular.pdf'
+        ruta_imagen = 'Reportes/listaCircular.png'
         comando = 'dot -Tpdf '+ruta_dot + ' -o '+ruta_imagen
         os.system(comando)
 

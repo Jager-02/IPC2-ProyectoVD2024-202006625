@@ -1,5 +1,6 @@
 import os
 from listas.pila.nodo import Nodo
+from clases.solicitud_pila import SolicitudPila
 
 class Pila:
     def __init__(self):
@@ -61,23 +62,35 @@ class Pila:
     def graficar(self):
         codigodot = ''
         codigodot += '''digraph G {
-    rankdir=LR;
-    node[shape=Mrecord];
-    '''
-        #CREAMOS EL NODO DE LA PILA
-        codigodot += 'Pila[xlabel=\"Pila\" label=\"'
-        #GRAFICAMOS LOS NODOS DE LA PILA
-        actual = self.cima
-        while actual != None:
-            if actual.abajo != None:
-                codigodot+=str(actual.valor) + '|'
-            else:
-                codigodot+=str(actual.valor)
-            actual = actual.abajo
-        codigodot+='\"];\n'
-        codigodot+='}'
+        rankdir=TB;  // Orientación de arriba hacia abajo
+        node[shape=record];
+        '''
 
-         # Crear la carpeta Reportes si no existe
+        # Crear nodos con los atributos del objeto en vertical
+        actual = self.cima
+        contador_nodos = 0
+        while actual is not None:
+            solicitud = actual.valor  # Asegúrate de que es un objeto SolicitudPila
+            if isinstance(solicitud, SolicitudPila):  # Verificar el tipo
+                codigodot += (
+                    f'nodo{contador_nodos}[label="'
+                    f'ID Solicitud: {solicitud.id}\\n'
+                    f'Ruta XML: {os.path.basename(solicitud.ruta_xml)}"];\n'  # Solo el nombre del archivo
+                )
+            else:
+                codigodot += f'nodo{contador_nodos}[label="Valor: {str(solicitud)}"];\n'
+
+            actual = actual.abajo
+            contador_nodos += 1
+
+        # Crear enlaces entre los nodos de la pila
+        for i in range(contador_nodos - 1):
+            codigodot += f'nodo{i} -> nodo{i+1};\n'
+
+        # Cerrar el código DOT
+        codigodot += '}'
+
+        # Crear la carpeta Reportes si no existe
         if not os.path.exists("Reportes"):
             os.makedirs("Reportes")
 
@@ -90,7 +103,7 @@ class Pila:
             archivo.write(codigodot)
 
         # Generar imagen PNG
-        comando = f'dot -Tpng "{ruta_dot}" -o "{ruta_imagen}"'
+        comando = f'dot -Tpng \"{ruta_dot}\" -o \"{ruta_imagen}\"'
         os.system(comando)
 
         # Abrir la imagen generada

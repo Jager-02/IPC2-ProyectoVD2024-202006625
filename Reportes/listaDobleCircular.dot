@@ -1,0 +1,8 @@
+digraph G {
+    rankdir=LR;
+    node[shape=record, height=.1]
+    nodo0[label="{<f1>|Solicitud de 3 con ruta D:/IPC2/Proyecto1/IPC2_ProyectoVD2024_-202006625/Archivos de prueba/Imagenes/rana.xml|<f2>}"];
+nodo1[label="{<f1>|Solicitud de 2 con ruta D:/IPC2/Proyecto1/IPC2_ProyectoVD2024_-202006625/Archivos de prueba/Imagenes/capibara.xml|<f2>}"];
+nodo0:f2 -> nodo1:f1[dir=both];
+nodo0:f1 -> nodo1:f2 [dir=both constraint=false];
+}
