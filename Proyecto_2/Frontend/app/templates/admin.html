@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPCArt-Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'css/admin/base.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'images/icon.png' %}">
+</head>
+<body class="bg-gray-100 flex">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="{% static 'images/icon.png' %}" alt="IPCArt-Studio Logo" class="logo">
+            <h1 class="title">IPCArt-Studio</h1>
+        </div>
+        <nav class="menu">
+            <a href="{% url 'carga' %}" class="menu-item">
+                <img src="https://img.icons8.com/fluency-systems-regular/24/FFFFFF/file-upload.png" alt="upload" class="icon">
+                <span class="menu-text">Carga Masiva</span>
+            </a>
+            <a href="{% url 'users' %}" class="menu-item">
+                <img src="https://img.icons8.com/parakeet-line/24/FFFFFF/group.png" alt="users" class="icon">
+                <span class="menu-text">Usuarios</span>
+            </a>
+            <a href="{% url 'usersxml' %}" class="menu-item">
+                <img src="https://img.icons8.com/pulsar-line/24/FFFFFF/xml-file.png" alt="xml" class="icon">
+                <span class="menu-text">Ver XML</span>
+            </a>
+            <a href="{% url 'estadisticas' %}" class="menu-item">
+                <img src="https://img.icons8.com/dotty/24/FFFFFF/graph.png" alt="statistics" class="icon">
+                <span class="menu-text">Estadísticas</span>
+            </a>
+            <a href="{% url 'logout' %}" class="menu-item">
+                <img src="https://img.icons8.com/parakeet-line/24/FFFFFF/exit.png" alt="logout" class="icon">
+                <span class="menu-text">Cerrar Sesión</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- main -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

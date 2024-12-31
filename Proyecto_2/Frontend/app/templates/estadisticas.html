@@ -1,0 +1,27 @@
+{% extends "admin.html" %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/admin/estadisticas.css' %}">
+{# IMPORTAMOS LA LIBRERIA DE PLOTLY.JS PARA QUE SE MUESTRE EN NUESTRO HTML #}
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<div class="chart-section">
+    <h2>Top 3 usuarios con más imagenes</h2>
+    <div class="chart top-users">
+        {% if plot_div_top %}
+            {{ plot_div_top|safe }}
+        {% else %}
+            <p>No hay datos disponibles para mostrar.</p>
+        {% endif %}
+    </div>
+</div>
+<div class="chart-section">
+    <h2>Cantidad de Imágenes Editadas por Usuario</h2>
+    <div class="chart top-users">
+        {% if plot_div_edited %}
+            {{ plot_div_edited|safe }}
+        {% else %}
+            <p>No hay datos disponibles para mostrar.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

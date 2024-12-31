@@ -1,0 +1,43 @@
+{% extends "usuario.html" %}
+{% load static %}
+{% block usercontent %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/user/editar.css' %}">
+<div class="editor-container">
+    <h1 class="page-title">Editor de Imágenes</h1>
+
+    <!-- Formulario para ingresar ID y seleccionar opciones -->
+    <div class="editor-form">
+        <form
+        method="POST"
+        enctype="multipart/form-data"
+        action="/user/edit/"
+        >
+        {% csrf_token %}
+            <label for="textid" class="hidden"></label>
+            <input type="text" id="textid" name="textid" class="input-field" placeholder="ID imagen">
+            <button class="btn btn-gray" name="action" value="grayscale">Escala de grises</button>
+            <button class="btn btn-sepia" name="action" value="sepia">Sepia</button>
+        </form>
+    </div>
+
+    <!-- Sección de imágenes -->
+    <div class="images-grid">
+        <div class="image-card">
+            <div class="image-title">Imagen actual</div>
+            <div class="image-container">
+                {% if imagen1 %}
+                    <img class="placeholder-image" src="data:image/svg+xml;base64,{{imagen1}}" alt="Graphviz">
+                {% endif %}
+            </div>
+        </div>
+        <div class="image-card">
+            <div class="image-title">Imagen resultante</div>
+            <div class="image-container">
+                {% if imagen2 %}
+                    <img class="placeholder-image" src="data:image/svg+xml;base64,{{imagen2}}" alt="Graphviz">
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

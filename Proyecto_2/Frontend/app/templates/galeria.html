@@ -1,0 +1,26 @@
+{% extends "usuario.html" %}
+{% load static %}
+{% block usercontent %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/user/galeria.css' %}">
+<div class="gallery-container">
+    <h1>Galería</h1>
+    <div class="gallery-grid">
+        {% for image in images %}
+        <div class="gallery-item">
+            <div class="image-container">
+                {% if image.imagen_base64 %}
+                    <img src="data:image/svg+xml;base64,{{ image.imagen_base64 }}" alt="{{ image.nombre }}" class="gallery-image">
+                {% else %}
+                    <p>Imagen no disponible</p>
+                {% endif %}
+            </div>
+            <div class="image-info">
+                <p><strong>ID:</strong> {{ image.id }}</p>
+                <p><strong>Nombre:</strong> {{ image.nombre }}</p>
+                <p><strong>Editado:</strong> {{ image.editado|yesno:"Sí,No" }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

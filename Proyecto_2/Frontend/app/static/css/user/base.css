@@ -1,0 +1,131 @@
+/* General Layout */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    background-color: #2d3748; /* Dark gray */
+    color: white;
+    width: 250px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    box-shadow: 2px 0 6px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.sidebar-header .logo {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-header .title {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.menu {
+    width: 100%;
+}
+
+.menu-item {
+    display: block;
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    color: white;
+    border-radius: 0.375rem;
+    margin-bottom: 0.5rem;
+    transition: background-color 0.3s;
+}
+
+.menu-item:hover {
+    background-color: #4a5568; /* Slightly lighter gray */
+}
+
+.menu-item:last-child {
+    margin-top: auto;
+}
+
+/* Main Content Styles */
+.main-content {
+    flex-grow: 1;
+    padding: 2rem;
+    background-color: #f7fafc; /* Light gray */
+}
+
+.page-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #2d3748; /* Dark gray */
+}
+
+.actions {
+    margin-bottom: 1rem;
+}
+
+.actions .btn {
+    background-color: #4299e1; /* Blue */
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0.375rem;
+    margin-right: 0.5rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.actions .btn:hover {
+    background-color: #2b6cb0; /* Darker Blue */
+}
+
+.xml-viewer {
+    width: 100%;
+    height: 300px;
+    border: 1px solid #cbd5e0; /* Light gray border */
+    border-radius: 0.375rem;
+    padding: 1rem;
+    background-color: #edf2f7; /* Very light gray */
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.875rem;
+    color: #2d3748; /* Dark gray */
+    resize: none;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem;
+    text-decoration: none;
+    color: white;
+    border-radius: 0.375rem;
+    margin-bottom: 0.5rem;
+    transition: background-color 0.3s;
+}
+
+.menu-item:hover {
+    background-color: #4a5568; /* Slightly lighter gray */
+}
+
+.icon {
+    width: 24px; /* Smaller icon size */
+    height: 24px;
+    margin-right: 0.5rem; /* Space between icon and text */
+}
+
+.menu-text {
+    font-size: 1rem; /* Text size */
+    font-weight: bold;
+}

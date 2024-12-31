@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPCArt-Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'css/login/styles.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'images/icon.png' %}">
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <!-- Main Container -->
+    <div class="bg-white rounded-lg shadow-lg p-8 max-w-md text-center main-container">
+
+        <!-- Logo -->
+        <div class="mb-6">
+            <img src="{% static 'images/logo.png' %}" alt="logo" class="mx-auto logo">
+        </div>
+
+        <!-- Welcome Section -->
+        <h1 class="text-4xl font-bold text-gray-800 mb-4">Bienvenido a<br>IPCArt-Studio</h1>
+        <p class="text-gray-600 mb-6 description">Una página que te ayudará a gestionar tus imágenes generadas con matrices dispersas</p>
+        
+        <!-- Login Button -->
+        <a href="{% url 'login' %}" class="login-btn">
+            Login
+        </a>
+
+        <!-- Footer -->
+        <footer class="mt-6 text-sm text-gray-500 footer">
+            © 2024 IPCArt-Studio. Todos los derechos reservados.
+        </footer>
+    </div>
+
+</body>
+</html>

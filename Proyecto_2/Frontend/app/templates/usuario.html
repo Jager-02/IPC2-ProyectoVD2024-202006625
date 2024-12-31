@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPCArt-Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'css/user/base.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'images/icon.png' %}">
+</head>
+<body class="bg-gray-100 flex">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="{% static 'images/icon.png' %}" alt="IPCArt-Studio Logo" class="logo">
+            <h1 class="title">IPCArt-Studio</h1>
+        </div>
+        <nav class="menu">
+            <a href="{% url 'galeria' %}" class="menu-item">
+                <img width="50" height="50" src="https://img.icons8.com/fluency-systems-regular/50/FFFFFF/gallery.png" alt="gallery" class="icon"/>
+                <span class="menu-text">Galería</span>
+            </a>
+            <a href="{% url 'crear' %}" class="menu-item">
+                <img width="24" height="24" src="https://img.icons8.com/material-outlined/24/FFFFFF/add-image.png" alt="add-image" class="icon"/>
+                <span class="menu-text">Cargar Imagen</span>
+            </a>
+            <a href="{% url 'editar' %}" class="menu-item">
+                <img width="50" height="50" src="https://img.icons8.com/fluency-systems-regular/50/FFFFFF/edit-image.png" alt="edit-image" class="icon"/>
+                <span class="menu-text">Editor</span>
+            </a>
+            <a href="{% url 'ayuda' %}" class="menu-item">
+                <img width="48" height="48" src="https://img.icons8.com/parakeet-line/48/FFFFFF/help.png" alt="help" class="icon"/>
+                <span class="menu-text">Ayuda</span>
+            </a>
+            <a href="{% url 'logout' %}" class="menu-item">
+                <img src="https://img.icons8.com/parakeet-line/24/FFFFFF/exit.png" alt="logout" class="icon">
+                <span class="menu-text">Cerrar Sesión</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block usercontent %}
+        <!-- Aquí se renderizará el contenido dinámico -->
+        {% endblock %}
+    </main>
+
+</body>
+</html>

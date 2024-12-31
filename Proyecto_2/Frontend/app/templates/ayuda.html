@@ -1,0 +1,230 @@
+{% extends "usuario.html" %}
+{% load static %}
+{% block usercontent %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/user/ayuda.css' %}">
+<div class="help-section">
+    <h1>Ayuda</h1>
+
+    <!-- Información del usuario -->
+    <div class="info-section">
+        <div class="info-content">
+            <div class="profile-details">
+                <div><strong>Estudiante: </strong> Diego Alejandro Cuestas Zamora</div>
+                <div><strong>Curso: </strong> Introducción a la Programación y Computación 2</div>
+                <div><strong>Sección: </strong> P</div>
+                <div><strong>Periodo: </strong> Vacaciones de diciembre 2024</div>
+                <div><strong>Github: </strong> <a href="https://github.com/Jager-02">Jager-02</a></div>
+            </div>
+            <img src="{% static 'images/pp.jpg' %}" alt="Foto de Estudiante" class="profile-picture">
+        </div>
+    </div>
+
+    <!-- Imagen del diagrama -->
+    <div class="diagram-section">
+        <h2>Diagrama de Clases</h2>
+        <div class="diagram-content">
+            <img src="{% static 'images/diagrama_clases.png' %}" alt="Diagrama de Clases" class="diagram-image">
+        </div>
+    </div>
+
+    <!-- Tabla de Endpoints -->
+    <div class="endpoints-section">
+        <h2>Tabla de Endpoints</h2>
+
+        <!-- Backend -->
+        <div class="titles-endpoints">
+            <h3>Backend</h3>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Endpoint</th>
+                    <th>Método</th>
+                    <th>Descripción</th>
+                    <th>Ejemplo de Entrada/Salida</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>/usuarios/carga</td>
+                    <td>POST</td>
+                    <td>Carga usuarios desde un archivo XML.</td>
+                    <td>Entrada: Archivo XML con usuarios.<br>Salida: JSON con estado del proceso.</td>
+                </tr>
+                <tr>
+                    <td>/usuarios/json</td>
+                    <td>GET</td>
+                    <td>Obtiene los usuarios en formato JSON.</td>
+                    <td>Salida: JSON con lista de usuarios.</td>
+                </tr>
+                <tr>
+                    <td>/usuarios/xml</td>
+                    <td>GET</td>
+                    <td>Obtiene los usuarios en formato XML.</td>
+                    <td>Salida: Archivo XML con lista de usuarios.</td>
+                </tr>
+                <tr>
+                    <td>/usuarios/login</td>
+                    <td>POST</td>
+                    <td>Verifica credenciales de inicio de sesión.</td>
+                    <td>Entrada: JSON con <code>id</code> y <code>password</code>.<br>Salida: JSON con estado y rol.</td>
+                </tr>
+                <tr>
+                    <td>/usuarios/estadistica</td>
+                    <td>GET</td>
+                    <td>Genera estadísticas de imágenes por usuario.</td>
+                    <td>Salida: JSON con cantidad de imágenes por usuario.</td>
+                </tr>
+                <tr>
+                    <td>/imagenes/carga/&lt;string:id_usuario&gt;</td>
+                    <td>POST</td>
+                    <td>Carga una imagen asociada a un usuario.</td>
+                    <td>Entrada: XML con diseño de imagen.<br>Salida: JSON con estado y representación de la matriz.</td>
+                </tr>
+                <tr>
+                    <td>/imagenes/editar/&lt;string:id_usuario&gt;</td>
+                    <td>POST</td>
+                    <td>Aplica filtros (escala de grises o sepia) a una imagen.</td>
+                    <td>Entrada: JSON con <code>id</code> de imagen y filtro.<br>Salida: JSON con matrices original y editada.</td>
+                </tr>
+            </tbody>
+        </table>
+    
+        <div class="titles-endpoints">
+            <h3>Frontend</h3>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Endpoint</th>
+                    <th>Método</th>
+                    <th>Descripción</th>
+                    <th>Vista Asociada (Function/View)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>/</td>
+                    <td>GET</td>
+                    <td>Página principal.</td>
+                    <td>index</td>
+                </tr>
+                <tr>
+                    <td>/login/</td>
+                    <td>GET</td>
+                    <td>Página de inicio de sesión.</td>
+                    <td>loginPage</td>
+                </tr>
+                <tr>
+                    <td>/signin/</td>
+                    <td>POST</td>
+                    <td>Inicia sesión en la aplicación.</td>
+                    <td>iniciarSesion</td>
+                </tr>
+                <tr>
+                    <td>/admin/</td>
+                    <td>GET</td>
+                    <td>Página principal para administradores.</td>
+                    <td>adminPage</td>
+                </tr>
+                <tr>
+                    <td>/user/</td>
+                    <td>GET</td>
+                    <td>Página principal para usuarios.</td>
+                    <td>userPage</td>
+                </tr>
+                <tr>
+                    <td>/admin/carga/</td>
+                    <td>GET</td>
+                    <td>Página para cargar datos de administrador.</td>
+                    <td>cargaAdminPage</td>
+                </tr>
+                <tr>
+                    <td>/admin/cargaxml/</td>
+                    <td>POST</td>
+                    <td>Carga un archivo XML.</td>
+                    <td>cargarXML</td>
+                </tr>
+                <tr>
+                    <td>/admin/cargausers/</td>
+                    <td>POST</td>
+                    <td>Envía un XML con usuarios al servidor.</td>
+                    <td>enviarUsersXML</td>
+                </tr>
+                <tr>
+                    <td>/admin/users/</td>
+                    <td>GET</td>
+                    <td>Página para visualizar usuarios.</td>
+                    <td>verUsuariosPage</td>
+                </tr>
+                <tr>
+                    <td>/admin/usersxml/</td>
+                    <td>GET</td>
+                    <td>Página para ver usuarios en formato XML.</td>
+                    <td>verUsuariosXMLPage</td>
+                </tr>
+                <tr>
+                    <td>/admin/estadisticas/</td>
+                    <td>GET</td>
+                    <td>Página de estadísticas.</td>
+                    <td>statsPage</td>
+                </tr>
+                <tr>
+                    <td>/user/ayuda/</td>
+                    <td>GET</td>
+                    <td>Página de ayuda para usuarios.</td>
+                    <td>ayuda</td>
+                </tr>
+                <tr>
+                    <td>/user/crear/</td>
+                    <td>GET</td>
+                    <td>Página para crear un diseño.</td>
+                    <td>crearPage</td>
+                </tr>
+                <tr>
+                    <td>/user/cargarxml/</td>
+                    <td>POST</td>
+                    <td>Carga un XML con diseños.</td>
+                    <td>cargarXMLDisenio</td>
+                </tr>
+                <tr>
+                    <td>/user/cargadisenio/</td>
+                    <td>POST</td>
+                    <td>Envía un diseño al servidor.</td>
+                    <td>enviarDisenio</td>
+                </tr>
+                <tr>
+                    <td>/user/editar/</td>
+                    <td>GET</td>
+                    <td>Página para editar imágenes.</td>
+                    <td>editarPage</td>
+                </tr>
+                <tr>
+                    <td>/user/edit/</td>
+                    <td>POST</td>
+                    <td>Edita una imagen.</td>
+                    <td>editarImagen</td>
+                </tr>
+                <tr>
+                    <td>/logout/</td>
+                    <td>GET</td>
+                    <td>Cierra la sesión del usuario actual.</td>
+                    <td>cerrarSesion</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Archivo PDF -->
+    <div class="documentation-section">
+        <h2>Documentación de IPCArt-Studio</h2>
+        <div class="documentation-content">
+            <embed 
+                src="{% static 'files/Documentacion.pdf' %}"
+                type="application/pdf"
+                class="pdf-viewer"
+            />
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,142 @@
+.help-section {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.help-section h1 {
+    font-size: 1.875rem;
+    margin-bottom: 2rem;
+    color: #1f2937;
+}
+
+.info-section {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.info-section h2 {
+    font-size: 1rem;
+    color: #374151;
+    margin-bottom: 1rem;
+}
+
+.info-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.profile-picture {
+    width: 175px;
+    height: 175px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e5e7eb;
+}
+
+.profile-details {
+    flex: 1;
+    color: #6b7280;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.diagram-section {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.diagram-section h2 {
+    font-size: 2rem;
+    color: #374151;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.diagram-content {
+    text-align: center;
+}
+
+.diagram-image {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+}
+
+.endpoints-section {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.endpoints-section h2 {
+    font-size: 2rem;
+    color: #374151;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.titles-endpoints h3{
+    display: flex;
+    font-size: 1.5rem;
+    color: #374151;
+    margin-bottom: 1rem;
+}
+
+.endpoints-section table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+
+.endpoints-section th, .endpoints-section td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.endpoints-section th {
+    background-color: #f4f4f4;
+}
+
+.endpoints-section tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.documentation-section {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.documentation-section h2 {
+    font-size: 2rem;
+    color: #374151;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.documentation-content {
+    height: 90vh; /* Ocupa el 90% de la altura de la ventana */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pdf-viewer {
+    width: 90%; /* Ocupa el 90% del ancho del contenedor */
+    height: 100%; /* Ocupa todo el alto asignado al contenedor */
+    border: 1px solid #e5e7eb;
+    border-radius: 0.375rem;
+}
